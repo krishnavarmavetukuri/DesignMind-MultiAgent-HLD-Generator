@@ -1,0 +1,40 @@
+classDiagram
+class loan_product {
+  string product_id
+  string name
+  string description
+  string min_amount
+  string max_amount
+  string interest_rate
+  string term_months
+}
+class loan_application {
+  string application_id
+  string customer_id
+  string product_id
+  string application_date
+  string status
+  string submitted_documents
+  string eligibility_score
+  string risk_score
+  string decision
+}
+class customer {
+  string customer_id
+  string first_name
+  string last_name
+  string email
+  string phone_number
+  string credit_score
+}
+class document {
+  string document_id
+  string application_id
+  string document_type
+  string file_url
+  string upload_date
+  string status
+}
+customer --> loan_application : applies_for
+loan_product --> loan_application : is_for
+loan_application --> document : has
